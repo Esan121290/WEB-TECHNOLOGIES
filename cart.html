@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - FarmLink</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="startCart()">
+    <header>
+        <h2>FarmLink</h2>
+        <nav>
+            <a href="cart.html">Cart</a>
+            <a href="checkout.html">Checkout</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Your Shopping Cart</h1>
+        <p>Check your products before checkout.</p>
+
+        <section class="panel">
+            <h3>Update Cart</h3>
+            <form onsubmit="return updateCart()" novalidate>
+                <table>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity (kg)</th>
+                        <th>Total</th>
+                    </tr>
+                    <tr>
+                        <td>Tomato</td>
+                        <td>৳40/kg</td>
+                        <td><input type="number" id="qty0" min="1" step="1" value="2"></td>
+                        <td id="row0">৳80</td>
+                    </tr>
+                    <tr>
+                        <td>Potato</td>
+                        <td>৳35/kg</td>
+                        <td><input type="number" id="qty1" min="1" step="1" value="1"></td>
+                        <td id="row1">৳35</td>
+                    </tr>
+                    <tr>
+                        <td>Vegetables</td>
+                        <td>৳25/kg</td>
+                        <td><input type="number" id="qty2" min="1" step="1" value="2"></td>
+                        <td id="row2">৳50</td>
+                    </tr>
+                    <tr>
+                        <td>Rice</td>
+                        <td>৳120/kg</td>
+                        <td><input type="number" id="qty3" min="1" step="1" value="1"></td>
+                        <td id="row3">৳120</td>
+                    </tr>
+                </table>
+                <p class="error" id="quantityError"></p>
+                <button type="submit">Update Cart</button>
+            </form>
+        </section>
+
+        <section class="panel small-panel">
+            <h3>Apply Coupon</h3>
+            <form onsubmit="return applyCoupon()">
+                <label for="coupon">Coupon Code</label>
+                <input type="text" id="coupon" placeholder="Enter coupon code" oninput="couponChanged()">
+                <p class="error" id="couponError"></p>
+                <p class="success" id="couponMessage"></p>
+                <button type="submit">Apply Coupon</button>
+                <button type="button" class="secondary" onclick="removeCoupon()">Remove Coupon</button>
+            </form>
+        </section>
+
+        <section class="panel cart-summary">
+            <h3>Order Summary</h3>
+            <p><span>Subtotal</span><span id="subtotal">৳285</span></p>
+            <p><span>Discount</span><span id="discount">৳0</span></p>
+            <p><span>Delivery Fee</span><span>৳50</span></p>
+            <p class="total-row"><span>Total</span><span id="grandTotal">৳335</span></p>
+            <a class="btn" href="checkout.html">Proceed to Checkout</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 FarmLink</p>
+    </footer>
+    <script src="farmlink.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - FarmLink</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="showCheckout()">
+    <header>
+        <h2>FarmLink</h2>
+        <nav>
+            <a href="cart.html">Cart</a>
+            <a href="checkout.html">Checkout</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Checkout</h1>
+        <p>Complete your order details.</p>
+
+        <div class="columns">
+            <div class="left-side">
+                <section class="panel">
+                    <h3>Delivery Information</h3>
+                    <form onsubmit="return checkDelivery()" novalidate>
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name">
+                        <p class="error" id="nameError"></p>
+
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="01XXXXXXXXX">
+                        <p class="error" id="phoneError"></p>
+
+                        <label for="address">Full Address</label>
+                        <textarea id="address" placeholder="Enter delivery address"></textarea>
+                        <p class="error" id="addressError"></p>
+
+                        <label for="division">Division</label>
+                        <select id="division">
+                            <option value="">Select division</option>
+                            <option>Dhaka</option>
+                            <option>Chattogram</option>
+                            <option>Rajshahi</option>
+                            <option>Khulna</option>
+                        </select>
+                        <p class="error" id="divisionError"></p>
+
+                        <label for="district">District</label>
+                        <input type="text" id="district" placeholder="Enter your district">
+                        <p class="error" id="districtError"></p>
+
+                        <label for="upazila">Upazila</label>
+                        <input type="text" id="upazila" placeholder="Enter your upazila">
+                        <p class="error" id="upazilaError"></p>
+                        <button type="submit">Save Delivery Information</button>
+                        <p id="deliveryMessage" class="success"></p>
+                    </form>
+                </section>
+
+                <section class="panel">
+                    <h3>Payment Method</h3>
+                    <form onsubmit="return checkPayment()" novalidate>
+                        <p><label class="radio-label"><input type="radio" name="payment" value="Cash on Delivery"> Cash on Delivery</label></p>
+                        <p><label class="radio-label"><input type="radio" name="payment" value="bKash"> bKash</label></p>
+                        <p><label class="radio-label"><input type="radio" name="payment" value="Nagad"> Nagad</label></p>
+                        <p><label class="radio-label"><input type="radio" name="payment" value="Card"> Credit / Debit Card</label></p>
+                        <p class="error" id="paymentError"></p>
+                        <button type="submit">Save Payment Method</button>
+                        <p id="paymentMessage" class="success"></p>
+                    </form>
+                </section>
+
+                <section class="panel">
+                    <h3>Delivery Preferences</h3>
+                    <form onsubmit="return checkPreferences()" novalidate>
+                        <label for="deliveryDate">Preferred Delivery Date</label>
+                        <input type="date" id="deliveryDate">
+                        <p class="error" id="dateError"></p>
+
+                        <label for="deliveryTime">Preferred Delivery Time</label>
+                        <select id="deliveryTime">
+                            <option value="">Select time</option>
+                            <option>Morning</option>
+                            <option>Afternoon</option>
+                            <option>Evening</option>
+                        </select>
+                        <p class="error" id="timeError"></p>
+
+                        <label for="notes">Special Instructions (optional)</label>
+                        <textarea id="notes" placeholder="Any delivery instructions"></textarea>
+                        <button type="submit">Save Preferences</button>
+                        <p id="preferencesMessage" class="success"></p>
+                    </form>
+                </section>
+            </div>
+
+            <section class="panel summary-side">
+                <h3>Order Summary</h3>
+                <p><span>Tomato</span><span id="checkoutRow0">৳80</span></p>
+                <p><span>Potato</span><span id="checkoutRow1">৳35</span></p>
+                <p><span>Vegetables</span><span id="checkoutRow2">৳50</span></p>
+                <p><span>Rice</span><span id="checkoutRow3">৳120</span></p>
+                <hr>
+                <p><span>Subtotal</span><span id="checkoutSubtotal">৳285</span></p>
+                <p><span>Discount</span><span id="checkoutDiscount">৳0</span></p>
+                <p><span>Delivery Fee</span><span>৳50</span></p>
+                <p class="total-row"><span>Total</span><span id="checkoutGrandTotal">৳335</span></p>
+                <button type="button" onclick="placeOrder()">Place Order</button>
+                <p class="error" id="orderError"></p>
+                <p class="success" id="orderMessage"></p>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 FarmLink</p>
+    </footer>
+    <script src="farmlink.js"></script>
+</body>
+</html>

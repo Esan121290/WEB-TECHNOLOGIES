@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Need help? Send a message to the FarmLink support team.">
+  <title>Contact Support - FarmLink</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="last_style.css">
+  <style>.form-panel { margin-bottom: 24px; }</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <h2>FarmLink</h2>
+  <nav>
+    <a href="farmer-dashboard.html">Farmer</a>
+    <a href="admin-dashboard.html">Admin</a>
+    <a href="farmer-registration.html">Register</a>
+    <a href="support.html">Support</a>
+  </nav>
+</header>
+
+<main id="main" class="wide-main form-page">
+  <h1>Contact / Support Request</h1>
+  <p class="muted">Need help? Send a message to the FarmLink support team.</p>
+
+  <section class="panel form-panel">
+    <h2>Submit a Support Request</h2>
+    <form id="supportForm" onsubmit="return validateSupportForm()" novalidate>
+      <label for="supportName">Your Name</label>
+      <input id="supportName" type="text" placeholder="Enter your name" maxlength="60" autocomplete="name">
+      <p class="error" id="supportNameError"></p>
+
+      <label for="supportEmail">Email Address</label>
+      <input id="supportEmail" type="email" placeholder="name@example.com" maxlength="100" autocomplete="email">
+      <p class="error" id="supportEmailError"></p>
+
+      <label for="supportPhone">Phone Number (optional)</label>
+      <input id="supportPhone" type="tel" placeholder="01XXXXXXXXX" maxlength="11" inputmode="numeric" autocomplete="tel">
+      <p class="error" id="supportPhoneError"></p>
+
+      <label for="supportSubject">Subject</label>
+      <input id="supportSubject" type="text" placeholder="Brief subject" maxlength="100" autocomplete="off">
+      <p class="error" id="supportSubjectError"></p>
+
+      <label for="supportMessage">Message</label>
+      <textarea id="supportMessage" maxlength="1000" placeholder="Describe your issue (at least 20 characters)"></textarea>
+      <p class="error" id="supportMessageError"></p>
+
+      <button type="submit">Send Request</button>
+      <p class="success" id="supportSuccess" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="panel form-panel" id="issue-complaint">
+    <h2>Report an Issue / File a Complaint</h2>
+    <p class="muted">Something not working, or unhappy with an order, farmer or delivery? Tell us here.</p>
+    <form id="icForm" onsubmit="return validateIssueComplaintForm()" novalidate>
+      <label for="icName">Your Name</label>
+      <input id="icName" type="text" placeholder="Enter your name" maxlength="60" autocomplete="name">
+      <p class="error" id="icNameError"></p>
+
+      <label for="icEmail">Email Address</label>
+      <input id="icEmail" type="email" placeholder="name@example.com" maxlength="100" autocomplete="email">
+      <p class="error" id="icEmailError"></p>
+
+      <label for="icPhone">Phone Number (optional)</label>
+      <input id="icPhone" type="tel" placeholder="01XXXXXXXXX" maxlength="14" inputmode="numeric" autocomplete="tel">
+      <p class="error" id="icPhoneError"></p>
+
+      <label for="icOrderId">Order ID (optional)</label>
+      <input id="icOrderId" type="text" placeholder="e.g. ORD-1001" maxlength="20" autocomplete="off">
+      <p class="error" id="icOrderIdError"></p>
+
+      <label for="icType">Issue / Complaint Type</label>
+      <select id="icType">
+        <option value="">Select a type</option>
+        <optgroup label="Issues">
+          <option>Issue: Order</option>
+          <option>Issue: Payment</option>
+          <option>Issue: Product</option>
+          <option>Issue: Farmer Account</option>
+          <option>Issue: Technical Problem</option>
+        </optgroup>
+        <optgroup label="Complaints">
+          <option>Complaint: Late Delivery</option>
+          <option>Complaint: Product Quality</option>
+          <option>Complaint: Wrong or Missing Item</option>
+          <option>Complaint: Farmer Behaviour</option>
+          <option>Complaint: Overcharged / Payment</option>
+        </optgroup>
+        <option>Other</option>
+      </select>
+      <p class="error" id="icTypeError"></p>
+
+      <label for="icSubject">Subject</label>
+      <input id="icSubject" type="text" placeholder="Brief subject" maxlength="100" autocomplete="off">
+      <p class="error" id="icSubjectError"></p>
+
+      <label for="icMessage">Details</label>
+      <textarea id="icMessage" maxlength="1000" placeholder="Describe the issue or complaint (at least 20 characters)"></textarea>
+      <p class="error" id="icMessageError"></p>
+
+      <button type="submit">Submit</button>
+      <p class="success" id="icSuccess" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer"><p>&copy; 2026 FarmLink</p></footer>
+<script src="farmlink.js"></script>
+<script>
+/* Issue / Complaint form: uses runRules, valueOf, validName, validEmail, validPhone,
+   readStore, writeStore and setText from farmlink.js (that file is not changed). */
+function validateIssueComplaintForm() {
+  var name = valueOf("icName"), email = valueOf("icEmail"),
+      phone = valueOf("icPhone"), orderId = valueOf("icOrderId"),
+      type = valueOf("icType"), subject = valueOf("icSubject"),
+      message = valueOf("icMessage");
+
+  var ok = runRules([
+    ["icName", validName(name), "Enter your name (at least 2 characters)."],
+    ["icEmail", validEmail(email), "Enter a valid email address."],
+    ["icPhone", phone === "" || validPhone(phone), PHONE_MESSAGE + " Or leave it blank."],
+    ["icOrderId", orderId === "" || /^ORD-[0-9]{3,8}$/i.test(orderId),
+      "Use an order ID such as ORD-1001, or leave it blank."],
+    ["icType", !!type, "Please choose an issue or complaint type."],
+    ["icSubject", subject.length >= 4, "Subject must contain at least 4 characters."],
+    ["icMessage", message.length >= 20, "Details must contain at least 20 characters."]
+  ]);
+
+  setText("icSuccess", "");
+  if (!ok) return false;
+
+  var saved = readStore("farmIssueComplaints", []);
+  saved.push({ name: name, email: email, phone: phone, orderId: orderId.toUpperCase(),
+               type: type, subject: subject, message: message, at: new Date().toISOString() });
+  writeStore("farmIssueComplaints", saved);
+
+  setText("icSuccess", "Thanks! Your " + (type.indexOf("Complaint") === 0 ? "complaint" : "submission") +
+    " has been received. We'll get back to you soon.");
+  byId("icForm").reset();
+  return false;
+}
+</script>
+</body>
+</html>

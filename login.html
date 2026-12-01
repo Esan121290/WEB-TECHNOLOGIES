@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmLink - Login</title>
+  <link rel="stylesheet" href="new_style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>FarmLink</h1>
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="marketplace.html">Marketplace</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="box form-box">
+        <h2>Login</h2>
+
+        <form action="#" method="post">
+          <label for="role">Login as</label>
+          <select id="role" name="role" required>
+            <option value="">-- Select role --</option>
+            <option value="customer">Customer</option>
+            <option value="farmer">Farmer</option>
+            <option value="delivery">Delivery Personnel</option>
+            <option value="admin">Admin</option>
+          </select>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required>
+
+          <button type="submit">Login</button>
+        </form>
+
+        <p><a href="forgot-password.html">Forgot password?</a></p>
+        <p>Don't have an account? <a href="register.html">Register here</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 FarmLink</p>
+  </footer>
+  <script src="farmlink.js"></script>
+
+</body>
+</html>

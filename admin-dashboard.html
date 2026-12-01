@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review platform activity and verify farmer applications on FarmLink.">
+  <title>Admin Dashboard - FarmLink</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="last_style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <h2>FarmLink</h2>
+  <nav>
+    <a href="farmer-dashboard.html">Farmer</a>
+    <a href="admin-dashboard.html">Admin</a>
+    <a href="farmer-registration.html">Register</a>
+    <a href="support.html">Support</a>
+  </nav>
+</header>
+
+<main id="main" class="dashboard-layout admin-layout">
+  <aside class="sidebar">
+    <div class="avatar" aria-hidden="true">👤</div>
+    <h3>Admin</h3>
+    <a class="active" href="admin-dashboard.html">Dashboard</a>
+    <a href="#approvals">Approvals</a>
+    <a href="#reports">Reports</a>
+    <a href="#farmer-verification">Verification</a>
+    <a href="farmer-registration.html">Logout</a>
+  </aside>
+
+  <section class="dashboard-content">
+    <h1>Admin Dashboard</h1>
+
+    <div class="stats-grid">
+      <div class="stat-card"><strong>1250</strong><span>Users</span></div>
+      <div class="stat-card"><strong>320</strong><span>Products</span></div>
+      <div class="stat-card"><strong>850</strong><span>Orders</span></div>
+    </div>
+
+    <section id="reports" class="panel">
+      <h2>Platform Activity</h2>
+      <div class="chart">
+        <svg viewBox="0 0 700 190" role="img" aria-label="Line chart showing platform activity trending upward over time">
+          <polyline points="8,145 65,138 110,112 150,140 220,110 280,100 335,60 380,105 450,65 510,35 555,40 625,5" fill="none" stroke="#28723f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <section id="approvals" class="panel">
+      <div class="section-heading">
+        <h2>Pending Approvals</h2>
+        <a href="#farmer-verification">View All →</a>
+      </div>
+      <div class="approval-row">
+        <span>Farmer Registration #245</span>
+        <a class="small-action" href="#farmer-verification" data-review="FL-245">Review</a>
+      </div>
+      <div class="approval-row">
+        <span>Farmer Registration #246</span>
+        <a class="small-action" href="#farmer-verification" data-review="FL-246">Review</a>
+      </div>
+    </section>
+
+    <section class="panel verification-panel" id="farmer-verification">
+      <h2>Farmer Verification</h2>
+      <p class="muted">Review a farmer application and record an approval decision.</p>
+      <form id="verificationForm" onsubmit="return validateVerificationForm()" novalidate>
+        <label for="farmerId">Farmer Application ID</label>
+        <input id="farmerId" type="text" placeholder="e.g. FL-245" maxlength="20" autocomplete="off">
+        <p class="error" id="farmerIdError"></p>
+
+        <label for="verifiedFarmerName">Farmer Name</label>
+        <input id="verifiedFarmerName" type="text" placeholder="Enter farmer name" maxlength="60" autocomplete="off">
+        <p class="error" id="verifiedFarmerNameError"></p>
+
+        <label for="farmLocation">Farm Location</label>
+        <input id="farmLocation" type="text" placeholder="District, Upazila" maxlength="100" autocomplete="off">
+        <p class="error" id="farmLocationError"></p>
+
+        <label for="verificationStatus">Verification Decision</label>
+        <select id="verificationStatus">
+          <option value="">Select decision</option>
+          <option value="Approved">Approve</option>
+          <option value="Rejected">Reject</option>
+          <option value="Pending">Keep Pending</option>
+        </select>
+        <p class="error" id="verificationStatusError"></p>
+
+        <label for="adminRemarks">Admin Remarks</label>
+        <textarea id="adminRemarks" maxlength="500" placeholder="Write review notes (minimum 5 characters)"></textarea>
+        <p class="error" id="adminRemarksError"></p>
+
+        <button type="submit">Submit Verification</button>
+        <p class="success" id="verificationSuccess" aria-live="polite"></p>
+      </form>
+    </section>
+  </section>
+</main>
+
+<footer class="site-footer"><p>&copy; 2026 FarmLink</p></footer>
+<script src="farmlink.js"></script>
+</body>
+</html>
